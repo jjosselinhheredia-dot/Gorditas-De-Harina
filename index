@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorditas de Harina - Doña Herlinda</title>
+    <style>
+        :root {
+            --principal: #008080;
+            --detalles: #FFC0CB;
+            --dorado: #DAA520;
+            --fondo: #fffdf9;
+            --texto-oscuro: #3e3a35;
+            --whatsapp-color: #25D366;
+            --llamada-color: #007bff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            padding-top: 70px;
+            position: relative;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            color: var(--principal);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--dorado);
+            margin-top: 5px;
+        }
+
+        .nav-superior {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--principal);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px 0;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            border: 2px solid var(--detalles);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--dorado);
+            border-color: var(--dorado);
+            transform: scale(1.05);
+        }
+
+        .bienvenida {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to bottom, #ffeef2, var(--fondo));
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-contenedor {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 250px;
+            height: auto;
+            border-radius: 50%;
+            border: 5px solid var(--dorado);
+            animation: flotarEnSuLugar 4s ease-in-out infinite;
+        }
+
+        @keyframes flotarEnSuLugar {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .bienvenida h1 {
+            color: var(--principal);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .bienvenida p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-conocenos {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(218, 165, 32, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-conocenos:hover {
+            transform: translateY(-3px);
+            background-color: #c5941a;
+        }
+
+        .quienes-somos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .quienes-somos-texto p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .producto-img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            border-radius: 15px;
+            border: 5px solid var(--detalles);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .identidad-bg {
+            background-color: var(--principal);
+            color: white;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .identidad-bg h2 {
+            color: var(--detalles);
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+
+        .identidad-bg h2::after {
+            background-color: var(--dorado);
+        }
+
+        .grid-mvv {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 2px solid var(--dorado);
+            border-radius: 15px;
+            padding: 25px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 320px;
+        }
+
+        .tarjeta h3 {
+            color: var(--dorado);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .tarjeta ul { list-style: none; }
+        .tarjeta li { margin-bottom: 10px; font-size: 0.95rem; }
+        .tarjeta strong { color: var(--detalles); }
+
+        /* Contenedor de Pedidos */
+        .pedidos-layout-simple {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 30px;
+            background-color: #ffffff;
+            border: 3px solid var(--detalles);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Estilos específicos para la nueva imagen de pedidos */
+        .pedido-imagen-banner {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .promo-logo-box h3 {
+            color: var(--principal);
+            margin-top: 10px;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+        }
+
+        /* BOTONES DE CONTACTO DIRECTO */
+        .opciones-contacto-directo {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .btn-contacto {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            min-width: 240px;
+        }
+
+        .btn-contacto.whatsapp {
+            background-color: var(--whatsapp-color);
+        }
+
+        .btn-contacto.whatsapp:hover {
+            background-color: #1ebd58;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-contacto.llamar {
+            background-color: var(--llamada-color);
+        }
+
+        .btn-contacto.llamar:hover {
+            background-color: #0062cc;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .cinta-movimiento-contenedor {
+            width: 100%;
+            background-color: var(--detalles);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 12px 0;
+            border-top: 3px solid var(--dorado);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cinta-movimiento-contenido {
+            display: inline-block;
+            animation: desplazarElementos 20s linear infinite;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--principal);
+        }
+
+        .cinta-item {
+            display: inline-block;
+            margin-right: 50px;
+        }
+
+        @keyframes desplazarElementos {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        footer {
+            background-color: var(--principal);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .quienes-somos-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .bienvenida h1 { font-size: 2rem; }
+            .nav-superior { gap: 5px; }
+            .nav-btn { padding: 6px 10px; font-size: 0.85rem; }
+            .opciones-contacto-directo { flex-direction: column; align-items: center; }
+            .btn-contacto { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-superior">
+        <a href="#inicio" class="nav-btn">Inicio</a>
+        <a href="#nosotros" class="nav-btn">Conócenos</a>
+        <a href="#compromiso" class="nav-btn">Misión e Identidad</a>
+        <a href="#pedidos" class="nav-btn">Hacer Pedido</a>
+    </nav>
+
+    <header class="bienvenida" id="inicio">
+        <div class="logo-contenedor">
+            <img src="WhatsApp Image 2026-05-18 at 4.12.04 PM.jpeg" alt="Logo Doña Herlinda" class="logo-img">
+        </div>
+        <h1>Gorditas Doña Herlinda</h1>
+        <p>El auténtico sabor de nuestras gorditas de harina artesanales, hechas a mano y directo a tu hogar bajo pedido.</p>
+        <a href="#nosotros" class="btn-conocenos">Conócenos</a>
+    </header>
+
+    <section id="nosotros">
+        <h2>Quiénes Somos</h2>
+        <div class="quienes-somos-grid">
+            <div class="quienes-somos-texto">
+                <p>Somos un negocio familiar atendido por una persona adulta que se dedica con todo el corazón a preparar y entregar gorditas de harina casas bajo pedido.</p>
+                <p>Utilizamos su receta tradicional única, enfocándonos con mucho cuidado en que cada gordita mantenga exactamente el mismo sabor casero para todos nuestros clientes.</p>
+                <p>Al no contar con un local público, nos esforzamos para que la experiencia de recibir tus gorditas calientitas en casa sea excelente.</p>
+            </div>
+            <div class="quienes-somos-imagen">
+                <img src="WhatsApp Image 2026-05-18 at 3.11.08 PM (1).jpeg" alt="Gorditas de harina recién hechas" class="producto-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="compromiso">
+        <div class="identidad-bg">
+            <h2>Nuestra Identidad</h2>
+            <div class="grid-mvv">
+                <div class="tarjeta">
+                    <h3>Misión</h3>
+                    <p>Llevar el sabor de nuestras gorditas de harina artesanales a los hogares, ofreciendo un servicio de entrega puntual.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Visión</h3>
+                    <p>Lograr que más personas la conozcan por recomendación y por su imagen, para convertirse en las opciones favoritas de gorditas de harina a domicilio.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Valores</h3>
+                    <ul>
+                        <li><strong>Puntualidad:</strong> Ser puntual con los pedidos.</li>
+                        <li><strong>Limpieza:</strong> Cuidar la limpieza desde la cocina hasta la entrega.</li>
+                        <li><strong>Confianza:</strong> Usar los mejores ingredientes para el producto.</li>
+                        <li><strong>Atención:</strong> Ser amables al recibir y entregar el producto.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos">
+        <h2 style="text-align: center; display: block; margin-bottom: 10px;">Haz tu Pedido Aquí</h2>
+        <p style="text-align: center; margin-bottom: 10px;">Haz clic abajo para comunicarte directamente con nosotros.</p>
+        
+        <div class="pedidos-layout-simple">
+            <div class="promo-logo-box">
+                <!-- AQUÍ SE COLOCÓ LA IMAGEN QUE SOLICITASTE -->
+                <img src="Gemini_Generated_Image_4l5m574l5m574l5m.png" alt="Pedidos Doña Herlinda" class="pedido-imagen-banner">
+                <h3>¡Pídelas hoy mismo!</h3>
+            </div>
+            
+            <div class="opciones-contacto-directo">
+                <a href="https://api.whatsapp.com/send?phone=523881013813&text=Hola%20Do%C3%B1a%20Herlinda,%20me%20gustar%C3%ADa%20hacer%20un%20pedido%20de%20gorditas%20de%20harina" 
+                   target="_blank" 
+                   class="btn-contacto whatsapp">
+                   💬 Pedir por WhatsApp
+                </a>
+                <a href="tel:3881013813" class="btn-contacto llamar">
+                   📞 Llamar al 3881013813
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="cinta-movimiento-contenedor">
+        <div class="cinta-movimiento-contenido">
+            <span class="cinta-item">🌾 Harina</span>
+            <span class="cinta-item">🫓 Gordita Casera</span>
+            <span class="cinta-item">🥖 Rodillo</span>
+            <span class="cinta-item">❤️ Hecho a mano</span>
+            <span class="cinta-item">🌾 Harina</span>
+            <span class="cinta-item">🫓 Gordita Casera</span>
+            <span class="cinta-item">🥖 Rodillo</span>
+            <span class="cinta-item">❤️ Hecho a mano</span>
+            <span class="cinta-item">🌾 Harina</span>
+            <span class="cinta-item">🫓 Gordita Casera</span>
+            <span class="cinta-item">🥖 Rodillo</span>
+            <span class="cinta-item">❤️ Hecho a mano</span>
+            <span class="cinta-item">🌾 Harina</span>
+            <span class="cinta-item">🫓 Gordita Casera</span>
+            <span class="cinta-item">🥖 Rodillo</span>
+            <span class="cinta-item">❤️ Hecho a mano</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Gorditas de Harina Doña Herlinda — Servicio exclusivo a domicilio por sobre pedido.</p>
+    </footer>
+
+</body>
+</html>
